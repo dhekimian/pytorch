@@ -93,7 +93,8 @@ jobs:
     name: Build | py ${{ inputs.python_version || '3.12' }} | torch ${{ inputs.pytorch_git_ref || 'nightly' }}
     # Windows R9700 VM from the XSJ Dispatch pool. Jobs were picked up and ran on
     # these VMs on 2026-11-03 and 2026-11-04 (probe and validation runs).
-    runs-on: [self-hosted, Windows, xsj-dispatch, radeon-r9700]
+    # Fork trial on a DevLab Windows R9700 VM (gfx1201, 32 cores, 32 GB RAM).
+    runs-on: [self-hosted, Windows, devlab-dispatch, radeon-r9700]
     timeout-minutes: 240
     env:
       PYTHON_VERSION: ${{ inputs.python_version || '3.12' }}

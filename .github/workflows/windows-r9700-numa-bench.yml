@@ -1,4 +1,7 @@
-# Staging measurement, 2026-12-05: does a Windows R9700S VM need its vCPUs
+# Second round, 2026-12-05: the card-less half templates (9425 node 0, 9426
+# node 1) with the card attached per clone (proxmox_gpu_mapping), on card 1
+# and card 6. Different cards, so both run at once.
+# First round, 2026-12-05: does a Windows R9700S VM need its vCPUs
 # pinned to the card's NUMA node? The same benchmark on SM-01-01 card 5 from
 # template 9423 (pinned to node 1) and 9424 (same, minus affinity). Both share
 # the card, so the orchestrator runs them one after the other (no
@@ -14,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [host-sm-01-01-r9700s-5-win, host-sm-01-01-r9700s-5-win-unpinned]
+        host: [host-sm-01-01-r9700s-1-win, host-sm-01-01-r9700s-6-win]
     runs-on: [self-hosted, Windows, devlab-dispatch, radeon-r9700, "${{ matrix.host }}"]
     timeout-minutes: 60
     steps:
@@ -38,6 +41,7 @@ jobs:
           Get-Content bench-tag.txt
           "host label: ${{ matrix.host }}"
           (Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfLogicalProcessors -Sum).Sum
+          Get-CimInstance Win32_VideoController | Where-Object Name -like '*AMD*' | Format-List Name,PNPDeviceID,ConfigManagerErrorCode
       - name: Bench
         shell: pwsh
         run: python bench.py

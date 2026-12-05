@@ -1,7 +1,8 @@
 # Staging measurement, 2026-12-05: does a Windows R9700S VM need its vCPUs
 # pinned to the card's NUMA node? The same benchmark on SM-01-01 card 5 from
 # template 9423 (pinned to node 1) and 9424 (same, minus affinity). Both share
-# the card, so they run one after the other. A push runs both; bench-tag.txt
+# the card, so the orchestrator runs them one after the other (no
+# max-parallel: GitHub would hold back the job the orchestrator gave the card to). A push runs both; bench-tag.txt
 # names the condition (idle, host loaded) for the log.
 name: Windows R9700 NUMA bench
 on:
@@ -11,7 +12,6 @@ on:
 jobs:
   bench:
     strategy:
-      max-parallel: 1
       fail-fast: false
       matrix:
         host: [host-sm-01-01-r9700s-5-win, host-sm-01-01-r9700s-5-win-unpinned]
